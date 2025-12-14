@@ -1,0 +1,342 @@
+/* App.css */
+body {
+  margin: 0;
+  background-color: #121212;
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.casino-container {
+  text-align: center;
+  background: #1e1e1e;
+  border-radius: 30px;
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.9);
+  border: 4px solid #333;
+  max-width: 1000px; /* БУЛО 800px -> СТАВИМО 1000px або більше */
+  width: 95%;        /* Щоб на мобільних не вилазило */
+  padding: 50px;
+}
+
+.header h1 {
+  margin: 0 0 20px 0;
+  font-size: 2.5rem;
+  color: #ffd700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.balance-box {
+  background: #2a2a2a;
+  display: inline-block;
+  padding: 10px 25px;
+  border-radius: 50px;
+  margin-bottom: 20px;
+  border: 2px solid #444;
+  color: #00ff88;
+  font-family: 'Courier New', monospace;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.status-bar {
+  height: 40px;
+  margin-bottom: 10px;
+  color: #aaa;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* --- ВІКНО СЛОТІВ --- */
+.slot-frame {
+  background: #000;
+  padding: 20px;
+  border-radius: 15px;
+  border: 8px solid #ffd700; /* Золота рамка */
+  box-shadow: inset 0 0 50px #000, 0 0 20px rgba(255, 215, 0, 0.3);
+  display: inline-block;
+  overflow: visible; /* Обрізаємо все, що вилазить за межі */
+  position: relative;
+}
+
+/* Лінія виграшу (опціонально) */
+.payline {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 0, 0, 0.3);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.slot-window {
+  display: flex;
+  gap: 20px;
+  height: 430px;
+  /* Можна додати, щоб точно центрувалося, якщо екран широкий */
+  justify-content: center; 
+  padding: 0 10px;
+}
+
+/* --- БАРАБАН (REEL) --- */
+.reel-col {
+  width: 140px;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: rgba(255,255,255,0.02);
+  border-radius: 8px;
+  /* ВАЖЛИВО: Забороняємо стовпцям стискатися, якщо місця мало */
+  flex-shrink: 0; 
+  display: flex;
+  flex-direction: column;
+}
+
+/* Стрічка символів всередині барабану */
+.reel-strip {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* За замовчуванням стоїть на місці */
+  transform: translateY(0); 
+}
+
+/* АНІМАЦІЯ: Швидке обертання (Infinite Loop) */
+.reel-strip.spinning {
+  animation: spinLoop 0.4s linear infinite; /* Дуже швидко */
+}
+
+/* Коли крутиться - розмиваємо для ефекту швидкості */
+.reel-strip.blur {
+  filter: blur(4px);
+}
+
+/* АНІМАЦІЯ: Зупинка (Landing) */
+/* Ми будемо керувати цим через inline styles в JS (transition), 
+   але тут задамо плавність */
+.reel-strip.stopping {
+  transition: transform 0.8s cubic-bezier(0.15, 1, 0.3, 1); /* Пружинистий ефект */
+}
+
+@keyframes spinLoop {
+  0% { transform: translateY(-100px); } /* Починаємо трохи вище */
+  100% { transform: translateY(-1500px); } /* Пролітаємо 10 символів */
+}
+
+/* --- СИМВОЛИ --- */
+.symbol-box {
+  width: 140px;
+  height: 140px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 60px;
+  /* Додамо фон для контейнера на випадок прозорих картинок */
+  background: radial-gradient(circle, #ffffff 60%, #e0e0e0 100%);
+  border-radius: 50%; /* Сам контейнер теж круглий */
+  border: 2px solid #333; /* Тонка рамка для контейнера */
+  overflow: hidden; /* Обрізаємо все, що вилазить */
+}
+
+.slot-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Картинка обрізається, але заповнює все коло */
+  border-radius: 50%;
+}
+
+/* ПЕРЕМОГА */
+.symbol-box.winner {
+  z-index: 100;
+  animation: winPulse 0.8s infinite alternate;
+  box-shadow: 0 0 20px gold, inset 0 0 20px orange;
+  border-color: #fff700;
+  transform: scale(1.05); /* Трохи збільшуємо */
+}
+
+.slot-window.has-winner .symbol-box:not(.winner) {
+  opacity: 0.5;
+  filter: grayscale(0.8);
+  transition: opacity 0.5s;
+}
+
+.symbol-box.winner .slot-avatar,
+.symbol-box.winner .slot-fruit {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 10px gold);
+  border-color: gold;
+}
+
+@keyframes winPulse {
+  from { transform: scale(1); filter: brightness(1); }
+  to { transform: scale(1.1); filter: brightness(1.3); }
+}
+
+/* --- КНОПКИ --- */
+.controls {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn {
+  padding: 15px 40px;
+  font-size: 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 800;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+.btn:active { transform: scale(0.95); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.spin-btn { 
+  background: linear-gradient(to bottom, #ff9d00, #d15600); 
+  color: white; 
+  box-shadow: 0 5px 0 #8a3800;
+  width: 200px;
+}
+.spin-btn:active { box-shadow: 0 2px 0 #8a3800; transform: translateY(3px); }
+
+.theme-btn { background: #333; color: white; border: 1px solid #555; }
+
+@keyframes winPulse {
+  from { transform: scale(1.05); box-shadow: 0 0 15px gold; }
+  to { transform: scale(1.15); box-shadow: 0 0 30px #ffaa00; }
+}
+
+/* --- ВІКНО ВИГРАШУ (POPUP) --- */
+.win-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7); /* Напівпрозорий фон */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s;
+  border-radius: 20px;
+  cursor: pointer; /* Вказує, що можна клікнути */
+}
+
+.win-modal {
+  background: linear-gradient(135deg, #ffcc00, #ff8800);
+  padding: 30px 60px;
+  border-radius: 20px;
+  border: 5px solid white;
+  box-shadow: 0 0 50px #ff8800;
+  text-align: center;
+  transform: scale(0.8);
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.win-title {
+  font-size: 2rem;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.win-amount {
+  font-size: 4rem;
+  font-weight: 900;
+  color: white;
+  margin: 10px 0;
+  text-shadow: 3px 3px 0px #d35400;
+}
+
+.win-multiplier {
+  font-size: 1.5rem;
+  color: #fffacd;
+  background: rgba(0,0,0,0.2);
+  padding: 5px 15px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { 
+  0% { transform: scale(0.5); opacity: 0; } 
+  100% { transform: scale(1); opacity: 1; } 
+}
+
+.game-select-dropdown {
+  background: #333;
+  color: white;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid gold;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.slot-bar {
+  font-family: 'Arial Black', sans-serif;
+  font-size: 30px;
+  color: white;
+  background: red;
+  padding: 5px 20px;
+  border-radius: 5px;
+  border: 3px solid white;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+}
+
+.slot-frame::before,
+.slot-frame::after {
+  content: "";
+  position: absolute;
+  z-index: 50; /* Поверх всього */
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none; /* Щоб не заважали клікати */
+  filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.8)); /* Тінь для об'єму */
+}
+
+/* --- 1. ОШИЙНИК (Лівий верхній кут) --- */
+.slot-frame::before {
+  /* Шлях від кореня public */
+  background-image: url('/photo/collar.png'); 
+
+  /* Налаштуйте розмір під вашу картинку */
+  width: 180px;
+  height: 100px;
+
+  /* Позиція: звисає з кута */
+  top: -60px;  /* Мінус піднімає вгору */
+  left: -80px; /* Мінус зсуває вліво */
+
+  /* Легкий нахил */
+  transform: rotate(320deg);
+}
+
+/* --- 2. ВЗУТТЯ NEW ROCK (Правий нижній кут) --- */
+.slot-frame::after {
+  /* Шлях від кореня public */
+  background-image: url('/decor/boots.png');
+
+  /* Взуття масивне, робимо більшим */
+  width: 220px;
+  height: 220px;
+
+  /* Позиція: стоїть біля кута */
+  bottom: -60px; /* Опускаємо вниз */
+  right: -70px;  /* Зсуваємо вправо */
+
+  /* Поворот */
+  transform: rotate(10deg);
+}
