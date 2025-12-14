@@ -304,7 +304,7 @@ const handleSpinClick = async () => {
         {winPopupData && (
           <WinPopup amount={winPopupData.amount} bet={winPopupData.bet} onClose={() => setWinPopupData(null)} />
         )}
-
+        <div className="decor-layer"></div>
         <div className={`slot-window ${winsMap.size > 0 ? 'has-winner' : ''}`}>
           {reelsData.map((colData, i) => (
             <Reel 

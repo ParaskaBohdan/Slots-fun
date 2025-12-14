@@ -327,16 +327,68 @@ body {
 /* --- 2. ВЗУТТЯ NEW ROCK (Правий нижній кут) --- */
 .slot-frame::after {
   /* Шлях від кореня public */
-  background-image: url('/decor/boots.png');
+  background-image: url('/photo/newrock.png');
 
   /* Взуття масивне, робимо більшим */
   width: 220px;
   height: 220px;
 
   /* Позиція: стоїть біля кута */
-  bottom: -60px; /* Опускаємо вниз */
-  right: -70px;  /* Зсуваємо вправо */
+  bottom: -135px; /* Опускаємо вниз */
+  right: -145px;  /* Зсуваємо вправо */
 
   /* Поворот */
+  transform: rotate(10deg) scaleX(-1);
+}
+
+.decor-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 51; /* Трохи вище за рамку */
+  pointer-events: none; /* Щоб крізь нього проходили кліки */
+}
+
+/* Спільні налаштування для нових картинок */
+.decor-layer::before,
+.decor-layer::after {
+  content: "";
+  position: absolute;
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.8));
+}
+
+/* --- 3. ВЕРХНІЙ ПРАВИЙ КУТ (::before) --- */
+.decor-layer::before {
+  /* Ваша картинка (наприклад, ланцюги, кажан, логотип) */
+  background-image: url('/decor/top-right.png'); 
+
+  width: 150px;
+  height: 150px;
+
+  /* Позиція */
+  top: -50px;
+  right: -40px;
+
+  /* Поворот (опціонально) */
   transform: rotate(10deg);
+}
+
+/* --- 4. НИЖНІЙ ЛІВИЙ КУТ (::after) --- */
+.decor-layer::after {
+  /* Ваша картинка (наприклад, череп, сумка, телефон) */
+  background-image: url('/decor/bottom-left.png');
+
+  width: 160px;
+  height: 160px;
+
+  /* Позиція */
+  bottom: -40px;
+  left: -50px;
+
+  /* Поворот (опціонально) */
+  transform: rotate(-5deg);
 }
